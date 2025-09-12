@@ -18,4 +18,8 @@ public class Product {
     private Long id;
     @Column(name = "product_name")
     private String productName;
+
+    @ManyToOne
+    @JoinColumn(name = "product_category_id")
+    private ProductCategory productCategory;
 }

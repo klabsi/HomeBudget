@@ -3,6 +3,8 @@ package org.sawaklaudia.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -18,4 +20,7 @@ public class ProductCategory {
     private Long id;
     @Column(name = "category_name")
     private String categoryName;
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "productCategory")
+    private List<Product> products;
 }
