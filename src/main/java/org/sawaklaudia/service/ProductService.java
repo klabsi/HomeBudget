@@ -1,9 +1,10 @@
 package org.sawaklaudia.service;
 
 import lombok.extern.slf4j.Slf4j;
+import org.sawaklaudia.entities.Product;
 import org.sawaklaudia.mapper.ProductMapper;
 import org.sawaklaudia.repositories.ProductRepository;
-import org.sawaklaudia.response.ProductResponse;
+import org.sawaklaudia.dto.ProductDto;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,10 +22,15 @@ public class ProductService {
         this.productMapper = productMapper;
     }
 
-    public List<ProductResponse> getAllProducts() {
+    public List<ProductDto> getAllProducts() {
         log.info("Getting all products...");
         return productRepository.findAll().stream()
-                .map(productMapper::toProductResponse)
+                .map(productMapper::toProductDto)
                 .collect(Collectors.toList());
+    }
+
+    public Product saveProduct(ProductDto newProduct) {
+        log.info("Saving new product: {}", newProduct.productName());
+        return productRepository.save(productMapper.toProduct(newProduct));
     }
 }
