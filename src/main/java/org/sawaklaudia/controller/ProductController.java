@@ -1,7 +1,8 @@
 package org.sawaklaudia.controller;
 
+import lombok.AllArgsConstructor;
 import org.sawaklaudia.dto.ProductDto;
-import org.sawaklaudia.entities.Product;
+import org.sawaklaudia.mapper.ProductMapper;
 import org.sawaklaudia.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,16 +10,13 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@AllArgsConstructor
 @RestController
 @RequestMapping("/api")
 public class ProductController {
 
     private final ProductService productService;
-
-
-    public ProductController(ProductService productService) {
-        this.productService = productService;
-    }
+    private final ProductMapper productMapper;
 
     @GetMapping("/products")
     public ResponseEntity<List<ProductDto>> getAllProducts() {
@@ -27,8 +25,8 @@ public class ProductController {
     }
 
     @PostMapping("/products")
-    public ResponseEntity<Product> saveProduct(@RequestBody ProductDto newProduct) {
-        Product savedProduct = productService.saveProduct(newProduct);
+    public ResponseEntity<ProductDto> saveProduct(@RequestBody ProductDto newProduct) {
+        ProductDto savedProduct = productMapper.toProductDto(productService.saveProduct(newProduct));
         return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
     }
 }

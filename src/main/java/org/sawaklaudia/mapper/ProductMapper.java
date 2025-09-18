@@ -16,6 +16,7 @@ public class ProductMapper {
 
     public ProductDto toProductDto(Product product) {
         return ProductDto.builder()
+                .id(product.getId())
                 .productName(product.getProductName())
                 .productCategory(product.getProductCategory().getCategoryName())
                 .build();

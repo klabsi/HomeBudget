@@ -3,5 +3,5 @@ package org.sawaklaudia.dto;
 import lombok.Builder;
 
 @Builder
-public record ProductDto(String productName, String productCategory) {
+public record ProductDto(Long id, String productName, String productCategory) {
 }
