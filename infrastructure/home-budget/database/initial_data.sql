@@ -52,3 +52,16 @@ CREATE TABLE products_in_transaction (
     CONSTRAINT fk_pit_product FOREIGN KEY(product_id)
         REFERENCES product(product_id)
 );
+
+INSERT INTO product_category (category_name) VALUES
+    ('groceries'),
+    ('cleaning'),
+    ('development'),
+    ('entertainment'),
+    ('dining out'),
+    ('transportation');
+
+INSERT INTO product (product_name, product_category_id) VALUES
+    ('restaurant', 5),
+    ('potato', 1),
+    ('course', 3);
