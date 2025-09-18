@@ -2,7 +2,6 @@ package org.sawaklaudia.mapper;
 
 import org.sawaklaudia.entities.Product;
 import org.sawaklaudia.dto.ProductDto;
-import org.sawaklaudia.entities.ProductCategory;
 import org.sawaklaudia.repositories.ProductCategoryRepository;
 import org.springframework.stereotype.Component;
 
@@ -25,7 +24,7 @@ public class ProductMapper {
     public Product toProduct(ProductDto productDto) {
         return Product.builder()
                 .productName(productDto.productName())
-                .productCategory(productCategoryRepository.findByCategoryName(productDto.productName()))
+                .productCategory(productCategoryRepository.findCategoryByName(productDto.productCategory()))
                 .build();
     }
 }
