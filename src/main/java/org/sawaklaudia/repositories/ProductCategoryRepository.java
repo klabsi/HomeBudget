@@ -13,5 +13,5 @@ public interface ProductCategoryRepository extends JpaRepository<ProductCategory
             nativeQuery = true, value = "SELECT * FROM product_category "
             + "WHERE category_name = :categoryName"
     )
-    ProductCategory findByCategoryName(@Param("categoryName") String categoryName);
+    ProductCategory findCategoryByName(@Param("categoryName") String categoryName);
 }
