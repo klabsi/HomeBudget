@@ -8,6 +8,7 @@ import org.sawaklaudia.dto.ProductDto;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -37,5 +38,9 @@ public class ProductService {
     public void deleteById(Long id) {
         log.info("Deleting product with id: {}", id);
         productRepository.deleteById(id);
+    }
+
+    public Optional<Product> findById(Long id) {
+        return productRepository.findById(id);
     }
 }

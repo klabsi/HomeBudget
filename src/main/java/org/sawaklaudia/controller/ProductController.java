@@ -2,6 +2,7 @@ package org.sawaklaudia.controller;
 
 import lombok.AllArgsConstructor;
 import org.sawaklaudia.dto.ProductDto;
+import org.sawaklaudia.entities.Product;
 import org.sawaklaudia.mapper.ProductMapper;
 import org.sawaklaudia.service.ProductService;
 import org.springframework.http.HttpStatus;
@@ -9,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
@@ -32,7 +34,11 @@ public class ProductController {
 
     @DeleteMapping("/products/{id}")
     public ResponseEntity<String> deleteProduct(@PathVariable("id") Long id) {
-        productService.deleteById(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        Optional<Product> existingProduct = productService.findById(id);
+        if(existingProduct.isPresent()) {
+            productService.deleteById(id);
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 }
