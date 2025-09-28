@@ -29,4 +29,10 @@ public class ProductController {
         ProductDto savedProduct = productMapper.toProductDto(productService.saveProduct(newProduct));
         return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
     }
+
+    @DeleteMapping("/products/{id}")
+    public ResponseEntity<String> deleteProduct(@PathVariable("id") Long id) {
+        productService.deleteById(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }

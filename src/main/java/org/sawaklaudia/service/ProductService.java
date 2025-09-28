@@ -33,4 +33,9 @@ public class ProductService {
         log.info("Saving new product: {}", newProduct.productName());
         return productRepository.save(productMapper.toProduct(newProduct));
     }
+
+    public void deleteById(Long id) {
+        log.info("Deleting product with id: {}", id);
+        productRepository.deleteById(id);
+    }
 }
