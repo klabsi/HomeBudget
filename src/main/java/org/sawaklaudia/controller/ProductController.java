@@ -41,4 +41,14 @@ public class ProductController {
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
+
+    @PutMapping("products/{id}")
+    public ResponseEntity<ProductDto> updateProduct(@PathVariable("id") Long id, @RequestBody ProductDto productToUpdate) {
+        Optional<Product> existingProduct = productService.findById(id);
+        if (existingProduct.isPresent()) {
+            productService.updateProduct(id, productToUpdate);
+            return new ResponseEntity<>(HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
 }
