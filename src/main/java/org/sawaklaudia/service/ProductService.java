@@ -1,13 +1,14 @@
 package org.sawaklaudia.service;
 
 import lombok.extern.slf4j.Slf4j;
+import org.sawaklaudia.dto.ProductDto;
 import org.sawaklaudia.entities.Product;
 import org.sawaklaudia.entities.ProductCategory;
 import org.sawaklaudia.mapper.ProductMapper;
 import org.sawaklaudia.repositories.ProductCategoryRepository;
 import org.sawaklaudia.repositories.ProductRepository;
-import org.sawaklaudia.dto.ProductDto;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -36,28 +37,37 @@ public class ProductService {
     }
 
     public Product saveProduct(ProductDto newProduct) {
-        log.info("Saving new product: {}", newProduct.productName());
-        return productRepository.save(productMapper.toProduct(newProduct));
+        Product savedProduct = productRepository.save(productMapper.toProduct(newProduct));
+        log.info("Saved new product: {}", newProduct.productName());
+        return savedProduct;
     }
 
-    public void deleteById(Long id) {
-        log.info("Deleting product with id: {}", id);
-        productRepository.deleteById(id);
+    public boolean deleteById(Long id) {
+        return findById(id)
+                .map(product -> {
+                    productRepository.deleteById(id);
+                    log.info("Deleted product with id: {}", id);
+                    return true;
+                })
+                .orElse(false);
     }
 
     public Optional<Product> findById(Long id) {
         return productRepository.findById(id);
     }
 
-    public void updateProduct(Long id, ProductDto productToUpdate) {
-        log.info("Updating product with id: {}", id);
+    @Transactional
+    public Optional<Product> updateProduct(Long id, ProductDto productToUpdate) {
         Optional<Product> existingProduct = findById(id);
-        if(existingProduct.isPresent()) {
-            Product savedProduct = existingProduct.get();
-            savedProduct.setProductName(productToUpdate.productName());
-            ProductCategory productCategory = productCategoryRepository.findCategoryByName(productToUpdate.productCategory());
-            savedProduct.setProductCategory(productCategory);
-            productRepository.save(savedProduct);
+        if (existingProduct.isEmpty()) {
+            return Optional.empty();
         }
+
+        Product savedProduct = existingProduct.get();
+        ProductCategory productCategory = productCategoryRepository.findCategoryByName(productToUpdate.productCategory());
+        savedProduct.setProductName(productToUpdate.productName());
+        savedProduct.setProductCategory(productCategory);
+        log.info("Updated product with id: {}", id);
+        return Optional.of(savedProduct);
     }
 }

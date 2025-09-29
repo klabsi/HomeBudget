@@ -33,10 +33,8 @@ public class ProductController {
     }
 
     @DeleteMapping("/products/{id}")
-    public ResponseEntity<String> deleteProduct(@PathVariable("id") Long id) {
-        Optional<Product> existingProduct = productService.findById(id);
-        if(existingProduct.isPresent()) {
-            productService.deleteById(id);
+    public ResponseEntity<Void> deleteProduct(@PathVariable("id") Long id) {
+        if(productService.deleteById(id)) {
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -44,9 +42,8 @@ public class ProductController {
 
     @PutMapping("products/{id}")
     public ResponseEntity<ProductDto> updateProduct(@PathVariable("id") Long id, @RequestBody ProductDto productToUpdate) {
-        Optional<Product> existingProduct = productService.findById(id);
-        if (existingProduct.isPresent()) {
-            productService.updateProduct(id, productToUpdate);
+        Optional<Product> product = productService.updateProduct(id, productToUpdate);
+        if (product.isPresent()) {
             return new ResponseEntity<>(HttpStatus.OK);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
