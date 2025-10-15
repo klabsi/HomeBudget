@@ -3,8 +3,8 @@ services:
     build:
       context: ./infrastructure/home-budget/database
     environment:
-      POSTGRES_PASSWORD:
-      POSTGRES_USER:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USERNAME}
     container_name: database
     ports:
       - 5555:5432
@@ -13,8 +13,8 @@ services:
       context: .
       dockerfile: infrastructure/home-budget/service/Dockerfile
     environment:
-      DB_USERNAME:
-      DB_PASSWORD:
+      PROFILE: ${PROFILE}
+      ENCRYPTOR: ${ENCRYPTOR}
     container_name: service
     ports:
       - 8080:8080
