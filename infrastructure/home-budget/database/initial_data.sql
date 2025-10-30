@@ -53,6 +53,14 @@ CREATE TABLE products_in_transaction (
         REFERENCES product(product_id)
 );
 
+CREATE TABLE user_credential (
+    user_credential_id SERIAL PRIMARY KEY,
+    username VARCHAR NOT NULL,
+    password_hash VARCHAR NOT NULL,
+    CONSTRAINT fk_user_credential_person FOREIGN KEY(person_id)
+            REFERENCES person(person_id)
+);
+
 INSERT INTO product_category (category_name) VALUES
     ('groceries'),
     ('cleaning'),

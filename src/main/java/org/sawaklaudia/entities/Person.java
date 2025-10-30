@@ -19,4 +19,8 @@ public class Person {
 
     @Column(name = "first_name")
     private String firstName;
+
+    @OneToOne(mappedBy = "person", cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY, optional = false)
+    private UserCredential userCredential;
 }
