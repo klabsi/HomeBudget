@@ -23,7 +23,6 @@ public class UserCredential {
     @Column(name = "password_hash")
     private String password_hash;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "person_id")
+    @OneToOne(mappedBy = "userCredential", cascade = CascadeType.ALL)
     private Person person;
 }

@@ -16,9 +16,18 @@ CREATE TABLE quantity (
     quantity_name VARCHAR NOT NULL
 );
 
+CREATE TABLE user_credential (
+    user_credential_id SERIAL PRIMARY KEY,
+    username VARCHAR NOT NULL,
+    password_hash VARCHAR NOT NULL
+);
+
 CREATE TABLE person (
     person_id SERIAL PRIMARY KEY,
-    first_name VARCHAR NOT NULL
+    first_name VARCHAR NOT NULL,
+    user_credential_id INTEGER NOT NULL,
+    CONSTRAINT fk_user_credential_person FOREIGN KEY(user_credential_id)
+                REFERENCES user_credential(user_credential_id)
 );
 
 CREATE TABLE transactions (
@@ -51,14 +60,6 @@ CREATE TABLE products_in_transaction (
         REFERENCES transactions(transaction_id),
     CONSTRAINT fk_pit_product FOREIGN KEY(product_id)
         REFERENCES product(product_id)
-);
-
-CREATE TABLE user_credential (
-    user_credential_id SERIAL PRIMARY KEY,
-    username VARCHAR NOT NULL,
-    password_hash VARCHAR NOT NULL,
-    CONSTRAINT fk_user_credential_person FOREIGN KEY(person_id)
-            REFERENCES person(person_id)
 );
 
 INSERT INTO product_category (category_name) VALUES
