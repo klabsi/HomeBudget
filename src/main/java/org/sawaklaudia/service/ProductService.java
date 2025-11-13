@@ -1,5 +1,6 @@
 package org.sawaklaudia.service;
 
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.sawaklaudia.dto.ProductDto;
 import org.sawaklaudia.entities.Product;
@@ -14,20 +15,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+@AllArgsConstructor
 @Service
 @Slf4j
 public class ProductService {
-    private final ProductCategoryRepository productCategoryRepository;
 
+    private final ProductCategoryRepository productCategoryRepository;
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
-
-    public ProductService(ProductRepository productRepository, ProductMapper productMapper,
-                          ProductCategoryRepository productCategoryRepository) {
-        this.productRepository = productRepository;
-        this.productMapper = productMapper;
-        this.productCategoryRepository = productCategoryRepository;
-    }
 
     public List<ProductDto> getAllProducts() {
         log.info("Getting all products...");
