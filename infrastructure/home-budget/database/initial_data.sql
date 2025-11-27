@@ -30,6 +30,14 @@ CREATE TABLE person (
                 REFERENCES user_credential(user_credential_id)
 );
 
+CREATE TABLE account_details (
+    account_details_id SERIAL PRIMARY KEY,
+    role VARCHAR NOT NULL,
+    user_credential_id INTEGER NOT NULL,
+    CONSTRAINT fk_user_credential_person FOREIGN KEY(user_credential_id)
+        REFERENCES user_credential(user_credential_id)
+);
+
 CREATE TABLE transactions (
     transaction_id SERIAL PRIMARY KEY,
     date_of_purchase DATE,
