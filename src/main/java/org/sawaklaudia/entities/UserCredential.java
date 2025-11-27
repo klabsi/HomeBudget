@@ -25,4 +25,7 @@ public class UserCredential {
 
     @OneToOne(mappedBy = "userCredential", cascade = CascadeType.ALL)
     private Person person;
+
+    @OneToOne(mappedBy = "userCredential", cascade = CascadeType.ALL)
+    private AccountDetails accountDetails;
 }
