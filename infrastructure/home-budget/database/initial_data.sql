@@ -16,10 +16,18 @@ CREATE TABLE quantity (
     quantity_name VARCHAR NOT NULL
 );
 
+CREATE TABLE account_details (
+    account_details_id SERIAL PRIMARY KEY,
+    role VARCHAR NOT NULL
+    );
+
 CREATE TABLE user_credential (
     user_credential_id SERIAL PRIMARY KEY,
     username VARCHAR NOT NULL,
-    password_hash VARCHAR NOT NULL
+    password_hash VARCHAR NOT NULL,
+    account_details_id INTEGER NOT NULL,
+    CONSTRAINT fk_user_credential_details FOREIGN KEY(account_details_id)
+        REFERENCES account_details(account_details_id)
 );
 
 CREATE TABLE person (
@@ -28,14 +36,6 @@ CREATE TABLE person (
     user_credential_id INTEGER NOT NULL,
     CONSTRAINT fk_user_credential_person FOREIGN KEY(user_credential_id)
                 REFERENCES user_credential(user_credential_id)
-);
-
-CREATE TABLE account_details (
-    account_details_id SERIAL PRIMARY KEY,
-    role VARCHAR NOT NULL,
-    user_credential_id INTEGER NOT NULL,
-    CONSTRAINT fk_user_credential_person FOREIGN KEY(user_credential_id)
-        REFERENCES user_credential(user_credential_id)
 );
 
 CREATE TABLE transactions (
@@ -82,3 +82,7 @@ INSERT INTO product (product_name, product_category_id) VALUES
     ('restaurant', 5),
     ('potato', 1),
     ('course', 3);
+
+INSERT INTO account_details (role) VALUES
+    ('ROLE_ADMIN'),
+    ('ROLE_USER');

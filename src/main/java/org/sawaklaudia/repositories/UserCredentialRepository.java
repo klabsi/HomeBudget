@@ -9,6 +9,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UserCredentialRepository extends JpaRepository<UserCredential, Long> {
 
-    @Query(nativeQuery = true, value = "Select user_credential_id from UserCredential where username = :username")
+    @Query(nativeQuery = true, value = "Select * from user_credential where username = :username")
     UserCredential findByUsername(@Param("username") String username);
 }

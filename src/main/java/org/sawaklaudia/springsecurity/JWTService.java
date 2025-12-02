@@ -1,6 +1,8 @@
 package org.sawaklaudia.springsecurity;
 
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
@@ -28,13 +30,14 @@ public class JWTService {
                 .claim("userid", id)
                 .claim("Authorities", authentication.getAuthorities())
                 .issuedAt(new Date())
-                .expiration(Date.from(Instant.from(LocalDate.now().plus(1, ChronoUnit.HOURS))))
-                .signWith(getSigningKey())//, SignatureAlgorithm.HS256) //TODO: propertisy jakie ustawić , musze secret Key czytać z propertisów i token prefix
+                .expiration(java.sql.Date.valueOf(LocalDate.now().plusDays(1)))
+                        //Date.from(Instant.from(LocalDate.now().plus(1, ChronoUnit.HOURS))))
+                .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
     private SecretKey getSigningKey() {
-       // byte[] keyBytes = Decoders.BASE64.decode(jwtSecretKey);
+        //byte[] keyBytes = Decoders.BASE64.decode(jwtSecretKey);
         return Keys.hmacShaKeyFor(jwtSecretKey.getBytes(StandardCharsets.UTF_8));
     }
 }

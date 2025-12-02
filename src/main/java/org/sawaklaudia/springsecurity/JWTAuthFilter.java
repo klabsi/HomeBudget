@@ -16,12 +16,13 @@ public class JWTAuthFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        if (request.getServletPath().contains("register")) {
-            log.info("Endpoint 'register'");
+        if (request.getServletPath().contains("register") || request.getServletPath().contains("login")) {
+            log.info("Endpoint 'register' or 'login'");
             filterChain.doFilter(request, response);
             return;
         }
 
-        log.info("Endpoint - not 'register" + request.getServletPath());
+        log.info("Endpoint - not 'register or 'login'" + request.getServletPath());
+        filterChain.doFilter(request, response);
     }
 }

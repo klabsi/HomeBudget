@@ -26,6 +26,7 @@ public class UserCredential {
     @OneToOne(mappedBy = "userCredential", cascade = CascadeType.ALL)
     private Person person;
 
-    @OneToOne(mappedBy = "userCredential", cascade = CascadeType.ALL)
+    @ManyToOne
+    @JoinColumn(name = "account_details_id")
     private AccountDetails accountDetails;
 }
