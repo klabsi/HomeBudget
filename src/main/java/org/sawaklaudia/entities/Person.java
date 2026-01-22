@@ -19,4 +19,8 @@ public class Person {
 
     @Column(name = "first_name")
     private String firstName;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_credential_id")
+    private UserCredential userCredential;
 }

@@ -18,6 +18,7 @@ public class ProductCategory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "product_category_id")
     private Long id;
+
     @Column(name = "category_name")
     private String categoryName;
 
