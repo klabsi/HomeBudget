@@ -1,0 +1,97 @@
+POST http://localhost:8080/hb/abc
+Content-Type: application/json
+Content-Length: 49
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.3
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+Cookie: JSESSIONID=3C944BA5C5810DC591A07457F90C30B3
+
+{
+  "username": "klaudia",
+  "password": "kl12"
+}
+
+###
+
+POST http://localhost:8080/hb/abc
+Content-Type: application/json
+Content-Length: 49
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.3
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+Cookie: JSESSIONID=3C944BA5C5810DC591A07457F90C30B3
+
+{
+  "username": "klaudia",
+  "password": "kl12"
+}
+
+###
+
+POST http://localhost:8080/hb/abc
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.3
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+Cookie: JSESSIONID=3C944BA5C5810DC591A07457F90C30B3
+content-length: 0
+
+###
+
+POST http://localhost:8080/hb/login
+Content-Type: application/json
+Content-Length: 49
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.3
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+Cookie: JSESSIONID=CAE5D833B3820F9F4A5F46060C77D227
+
+{
+  "username": "klaudia",
+  "password": "kl12"
+}
+
+###
+
+POST http://localhost:8080/hb/login
+Content-Type: application/json
+Content-Length: 49
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.3
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+Cookie: JSESSIONID=59A25749FCE3650D043A5DBB671D1374
+
+{
+  "username": "klaudia",
+  "password": "kl12"
+}
+
+###
+
+POST http://localhost:8080/hb/login
+Content-Type: application/json
+Content-Length: 49
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.3
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "username": "klaudia",
+  "password": "kl12"
+}
+
+###
+
+POST http://localhost:8080/hb/login
+Content-Type: application/json
+Content-Length: 49
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.3
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "username": "klaudia",
+  "password": "kl12"
+}
+
+###
+
