@@ -39,5 +39,17 @@ bin/
 ### VS Code ###
 .vscode/
 
+# ===== FRONTEND (Node / React / Vite) =====
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+count.txt
+.env
+.nitro
+.tanstack
+.wrangler
+
 ### Mac OS ###
 .DS_Store
