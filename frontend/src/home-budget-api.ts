@@ -23,7 +23,7 @@ export async function saveProduct({productName, productCategory}: {productName: 
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify(productSchema)
+            body: JSON.stringify({productName, productCategory})
         }
     );
 
